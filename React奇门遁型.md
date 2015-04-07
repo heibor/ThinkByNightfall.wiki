@@ -11,8 +11,8 @@ React
 
 ##JSX
 
-- JSX是一个JavaScript语法的扩展，它看上去类似于XML。它可用于被不同的预处理器把它翻译成标准的ECMAScript。React中JSX不是必须的，但是React推荐使用JSX，因为它用一个简明的语法来定义属性各异的结构树。客串的开发人员对它更熟悉，比如设计人员。
-- JSX让你用HTML语法创建JavaScript对象。在浏览器中使用JSX的最简单的方法是使用```JSXTransformer```，但是在生产环境中不要这么用。通过```react-tools```可以把JSX编译成JavaScript代码。
+- JSX是一个JavaScript语法的扩展，它看上去类似于XML。它可用于被不同的预处理器把它翻译成标准的ECMAScript。React中JSX不是必须的，但是React推荐使用JSX，因为它用一个简明的语法来定义属性各异的结构树，JSX让你用HTML语法来创建JavaScript对象。客串的开发人员可能对它更熟悉，比如设计人员。
+- 在浏览器中使用JSX的最简单的方法是使用```JSXTransformer```，但是在生产环境中不要这么用。通过```react-tools```可以把JSX编译成JavaScript代码。
 - React可以渲染HTML标签(字符串)和React组件(类)。比如渲染一个HTML标签只需要在JSX中用小写的标签名:
 ```
 var myDivElement = <div className="foo" />;
@@ -141,7 +141,7 @@ var component = <Component {…props} />;
 ```
 var props = {foo: ‘default’};
 var component = <Component {…prpos} foo={‘override’} />;
-console.log(components.props.foo); // ‘override’
+console.log(component.props.foo); // ‘override’
 ```
 
 - 古怪的 … 记号，```…```操作符（或者叫展开操作符）已经在ES6中的数组里被支持了，在ES 7中甚至建议展开对象的其他属性。为了在JSX中提供一个清晰的语法，我们也采用了这些已支持的开发标准。
@@ -172,7 +172,7 @@ JSX有点像	HTML，但是它们还是有很多差别。
 ```
 <div>{[‘First ‘, <span>&middot;</span>, ‘ Second’]}</div>
 ```
-最后，不要忘了你总是可以插入原生的HTML的:
+最后，不要忘了你总是可以插入原生的HTML:
 ```
 <div dangerouslySetInnerHTML={{__html: ‘First $middot; Second’}} />
 ```
@@ -190,14 +190,144 @@ JSX有点像	HTML，但是它们还是有很多差别。
 
 React实现了一个独立于浏览器的事件和DOM系统，这是出于性能和兼容浏览器的考虑，我们借此机会来清扫一下浏览器的DOM实现中的一些粗糙边角。
 
-- 所有的DOM性质和属性(包括事件处理器)都是驼峰命名标准，这符合JavaScript风格的标准。我们故意破坏了这个规范，因为该规范没有一致性。比如，属性```data-*```和```aria-*```就遵从这个规范，但是它们却是全小写的。
+- 所有的DOM性质和属性(包括事件处理器)都是驼峰命名标准，这符合JavaScript风格的标准。我们故意破坏了这个规范，因为该规范没有一致性。比如，属性```data-*```和```aria-*```就没有遵从这个规范，它们是全小写的。
 - ```style```属性接收一个JavaScript对象而不是CSS字符串，该对象的属性以驼峰风格来命名。这同DOM```style```的JavaScript属性一致，他更高效，并且还能阻止XSS安全漏洞。
-- 所有的事件对象都遵从W3C对象，并且所有的事件(包括submit)都按照W3C正确的冒泡。
+- 所有的事件对象都遵从W3C规范，并且所有的事件(包括submit)都按照W3C正确的冒泡。
 - ```onChange```事件也与你的期望一致，当一个表单项目发生改变时，这个事件就会发出，这和传统的```blur```不太一样，这里我们没有遵循已有的浏览器行为，是因为相对于它的名字，```onChange```有一点用词不当，React依靠该事件来对用户的输入进行实时的响应。
 
 ## 互动和动态UI
 
-- 事件处理和合成的事件，用React你可以简单地把你的事件处理器传递给一个驼峰命名的属性，这与你在常规的HTML中做的一样。React通过实现一个合成的事件系统来确保所有的事件都表现的同IE8及以上的浏览器相一致。如果你想把React用在触摸设备上，比如电话或平板上，你只需要简单的调用```React.initializeTouchEvents(true);```来激活对触摸事件的处理。
+- 事件处理和合成的事件，用React你可以简单地把你的事件处理器传递给一个驼峰命名的属性，这与你在常规的HTML中做的一样。React通过实现一个合成的事件系统来确保所有的事件都表现的同IE8及以上的浏览器相一致。如果你想把React用在触摸设备上，比如电话或平板上，你只需要简单地调用```React.initializeTouchEvents(true);```来激活对触摸事件的处理。
 - 揭开引擎盖：自动绑定和事件代理。**自动绑定：**当在JavaScript中创建回调函数时，你通常需要绑定一个方法到它的实例上去，这样```this```的值才会正确，而在React中每个方法被自动地绑定到它的组件实例上，React会缓存这个被绑定的方法，这样提升了CPU和内存效率，也减少了代码量。**事件代理：**React并没有把事件处理器绑定到节点上面，当React启动时，它在顶层用一个单独的事件监听器监听所有的事件。当一个组件被挂载或卸载时，事件处理器也会从内部的映射中简单的被添加或移除。当事件发生时，React通过这个映射就知道怎么分发它，如果这个映射中没有事件处理器，React的事件处理器就什么也不做。
-- 组件只是状态机，在React中，你只需简单的更新组件到状态，然后基于这个新的状态渲染一个新的UI，React会以最高效的方法来帮你更新DOM。
+- 组件只是状态机，在React中，你只需简单的更新组件的状态，然后基于这个新的状态渲染一个新的UI，React会以最高效的方法来帮你更新DOM。
 - 状态是怎样工作的？把数据的变动通知给React的常用方法是调用```setState(data, callback);```，该方法把```data```融合进了```this.state```，并且重新渲染组件。
+
+## 多样的组件(Multiple Components)
+
+React最具吸引力的特性是：**可组构性**。
+
+- 缘由：把不同的问题分离开来。通过构建模块化组件，该组件重用了其它接口定义良好的组件，你就拥有了许多已定义的*函数*或*类*。值得说明的是你可以通过构建新的组件把你的应用中的不同层面的东西分离开来。通过为你的应用构建一个自定义组件库，你可以用最适合于你的领域的方式来表述你的UI。下面是一个合成的例子，它通过构建一个简单的Avatar组件来用Facebook的Graph API来显示用户名和一个属性文件:
+
+```
+var Avatar = React.createClass({
+  render: function() {
+    return (
+      <div>
+        <ProfilePic username={this.props.username} />
+        <ProfileLink username={this.props.username} />
+      </div>
+    );
+  }
+});
+
+var ProfilePic = React.createClass({
+  render: function() {
+    return (
+      <img src={‘http://graph.facebook.com/' + this.props.username + ‘/picture’} />
+    );
+  }
+});
+
+var ProfileLink = React.createClass({
+  render: function() {
+    return (
+      <a href={‘http://www.facebook.com/' + this.props.username}>
+        {this.props.username}
+      </a>
+    );
+  }
+});
+
+React.render(
+  <Avatar username=“pwh” />,
+  document.getElementById(‘example’)
+);
+```
+
+- 所有权，在上面的例子中，```Avatar```的实例拥有```ProfilePic```和```ProfileLink```的实例。在React里面，**属主**是把其它组件设置为```props```的组件，一般来说，如果组件```X```在组件```Y```的```render()```方法中被创建，那么```X```就被```Y```所有。之前就说过，一个组件不能改变它的```props```——它们总是与它们的属主设置它们时的样子保持一致，这个关键特性保证了UI的一致性。
+区分*属主拥有关系*和*父子关系*非常重要，*属主拥有关系*是React特有的，然而*父子关系*在DOM模型中已经很常见了。在上面的例子中，```Avatar```拥有```div```，```ProfilePic```和```ProfileLink```实例，而```div```是```ProfilePic```和```ProfileLink```实例的父亲，但不是它们的属主。
+
+- **孩子**，当你创建一个React实例的时候，你可以把其它的React组件或JavaScript表达式放在标签里面，比如：```<Parent><Child /></Parent>```。```Parent```通过访问```this.props.children```属性来读取它的*孩子*。```this.props.children```是一个难懂的数据结构，使用*React.Children工具*可以操纵它们。
+
+- **孩子调和(Child Reconciliation)**，调和(*Reconciliation*)是React用每一个渲染过程更新DOM的过程。一般来说，孩子通过它们被渲染的顺序来被调和。假设两个渲染过程分别产生了下面的标签：
+```
+// Render Pass 1
+<Card>
+  <p>Paragraph 1</p>
+  <p>Paragraph 2</p>
+</Card>
+// Render Pass 2
+<Card>
+  <p>Paragraph 2</p>
+</Card>
+```
+直觉可能认为```<p>Paragraph 1</p>```会被删除。实际上，React通过改变第一个孩子的文本内容并销毁最后一个孩子来*调和*DOM。React的调和依赖于孩子的顺序。
+
+- 状态化孩子(Stageful Children)，对于大多数组件，这没什么大不了的。但是，对于在渲染过程中维护着```this.state```中的数据的状态化组件而言，这里可能就有很多问题。在大多数情况下，可以通过隐藏元素而不是销毁来回避这个问题，比如：
+```
+// Render pass 1
+<Card>
+  <p>Paragraph 1</p>
+  <p>Paragraph 2</p>
+</Card>
+// Render pass 2
+<Card>
+  <p style={{display: ‘none’}}>Paragraph 1</p>
+  <p>Paragraph 2</p>
+</Card>
+```
+
+- 动态化的孩子，当孩子的顺序被打乱或新的组件被添加到列表的表头时，这种情况下问题就更加复杂。此时，每个孩子的特征和状态必须在渲染过程中维护好，你可以通过赋给孩子一个```key```来唯一标识它，比如：
+```
+render: function() {
+  var results = this.props.results;
+  return (
+    <ol>
+      {results.map(function(result) {
+        return <li key={result.id}>{result.text}</li>;
+      })}
+    </ol>
+  );
+}
+```
+当React调和被标注了```key```的孩子时，它会确保任意有```key```的孩子将被重新排序或者是被销毁。```key```应该永远被在数组中的组件**直接**支持，而不是在数组中的每个组件的HTML孩子容器。比如：
+```
+// WRONG!
+var ListItemWrapper = React.createClass({
+  render: function() {
+    return <li key={this.props.data.id}>{this.props.data.text}</li>;
+  }
+});
+var MyComponent = React.createClass({
+  render: function() {
+    return (
+      <ul>
+        {this.props.results.map(function(result) {
+          return <ListItemWrapper data={result}/>;
+        })}
+      </ul>
+    );
+  }
+});
+
+// Correct :)
+var ListItemWrapper = React.createClass({
+  render: function() {
+    return <li>{this.props.data.text}</li>;
+  }
+});
+var MyComponent = React.createClass({
+  render: function() {
+    return (
+      <ul>
+        {this.props.results.map(function(result) {
+          return <ListItemWrapper key={result.id} data={result}/>;
+        })}
+      </ul>
+    );
+  }
+});
+```
+你也可以通过传入一个ReactFragment对象来对孩子加```key```。可以参考Keyed Fragments。
+
+- **数据流**，在React中，数据流通过上面讨论过的```props```从属主传给属主所拥有的组件。这是一种高效的单程数据绑定：属主绑定它们拥有的组件的```props```为某个值，该值是基于属主自己的```props```或```state```计算而来。因为这个过程是递归进行的，数据的改变也会自动地在它们被使用的地方反映出来。
