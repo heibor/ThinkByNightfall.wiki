@@ -339,4 +339,114 @@ var MyComponent = React.createClass({
 
 当设计接口的时候，把常规的设计元素(按钮，表单域、布局组件等)放到接口定义良好的可重用的组件中，下次当你再构建UI的时候，你就可以少写代码，并开发得更快，同时bug更少。
 
-- **属性验证**。随着你的应用的增长，有必要保证你的组件被正确的使用，你可以通过使用```propTypes```来做到这点。```React.propTypes```会导出一个用来验证你接收的数据是否合法的验证符的范围。当一个属性被传给了一个非法的值时，在JavaScript控制台中将会显示一个警告信息。
+- **属性验证**。随着你的应用的增长，有必要保证你的组件被正确的使用，你可以通过使用```propTypes```来做到这点。```React.propTypes```会导出一个用来验证你接收的数据是否合法的验证符的范围。当一个属性被传给了一个非法的值时，在JavaScript控制台中将会显示一个警告信息。注意，出于性能考虑，```propTypes```只在开发模式下才会被检查。下面是一个验证符的例子：
+```
+React.createClass({
+  propTypes: {
+    //you can declare that a prop is a specific JS primitive. By default, these are optional.
+    optionalArray: React.propTypes.array,
+    optionalBool: React.propTypes.bool,
+    optionalFunc: React.propTypes.func,
+    optionalNumber: React.propTypes.number,
+    optionalObject: React.propTypes.object,
+    optionalString: React.propTypes.string,
+    
+    //Anything that can be rendered: numbers, strings, elements or an array containing these types.
+    optionalNode: React.propTypes.node,
+
+    //A React element.
+    optionalElement: React.propTypes.element,
+
+    //You can also declare that a prop is an instance of a class. This uses JS’s instanceof operator.
+    optionalMessage: React.propTypes.instanceOf(Message),
+
+    //You can ensure that your prop is limited to specific values by treating it as enum.
+    optionalEnum: React.propTypes.oneOf([’News’, ‘Photos’]),
+
+    //An object that could be one of many types.
+    optionalUnion: React.propTypes.oneOfType([
+      React.propTypes.string,
+      React.propTypes.number,
+      React.propTypes.instanceOf(Message)
+    ]),
+
+    //An array of certain type.
+    optionalArrayOf: React.propTypes.arrayOf(React.propTypes.number),
+
+    //An object with property values of a certain type.
+    optionalObjectOf: React.propTypes.objectOf(React.propTypes.number),
+
+    //An object taking on a particular shape.
+    optionalObjectWithShape: React.propTypes.shape({
+      color: React.propTypes.string,
+      fontSize: React.propTypes.number
+    }),
+
+    //You can chain any of the above with `isRequired` to make sure a warning is shown if the prop isn’t provided.
+    requiredFunc: React.propTypes.func.isRequired,
+
+    //A value of any data type.
+    requiredAny: React.propTypes.isRequired,
+
+    //You can also specify a custom validator. It should return an Error object if the validation fails.
+    //Don’t `console.warn` or throw, as this won’t work inside `oneOfType`. 
+    customProp: function(props, propName, componentName) {
+      if (!/matchme/.test(props[propName])) {
+        return new Error(‘validation failed!’);
+      }
+    },
+    /* . . . */
+  }
+});
+```
+
+- 默认属性值，React用一种声明式的方法让你可以定义```props```的默认值：
+```
+var ComponentWithDefaultProps = React.createClass({
+  getDefaultProps: function() {
+    return {
+      value: ‘default value’
+    };
+  }
+});
+```
+方法```getDefaultProps()```的结果会被缓存，如果父级组件没有指定```this.props.value```的值，这个被缓存的结果就会用作它的默认值。这使得你能够安全的使用你的props而不需要写重复的碎片化的代码。
+
+- 转移props的捷径，一种常见的React组件是对一个基础的HTML进行简单的扩展。为了节省打字的时间，你通常想把传给你的组件的所有的HTML属性拷贝到底层的HTML元素。你可以用JSX的展开语法来实现它：
+
+```
+var CheckLink = React.createClass({
+  render: function() {
+    //This takes any props passed to CheckLink and copies them to <a>
+    return <a {…this.props}>{'√ '}{this.props.children}</a>;
+  }
+});
+
+
+React.render({
+  <CheckLink href=“/checked.html”>
+    Click here!
+  </CheckLink>,
+  document.getElementById(‘example’)
+});
+```
+
+- 单个孩子，通过```React.propTypes.element```，你可以指定只有一个孩子能被传给组件作为组件的孩子。比如:
+
+```
+var MyComponent = React.createClass({
+  propTypes: {
+    children: React.propTypes.element.isRequired
+  },
+
+  render: function() {
+    return (
+      <div>
+        {this.props.children} //This must be exactly one element or it will throw.
+      </div>
+    );
+  }
+});
+```
+
+- 混合(mixins)
