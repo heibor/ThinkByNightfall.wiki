@@ -449,4 +449,213 @@ var MyComponent = React.createClass({
 });
 ```
 
-- 混合(mixins)
+- 合成(mixins)，组件是React中重用代码的最佳方案，但是有些时候，不同的组件间可能需要共享一部分功能代码。这个问题有时被称作“横切关注点(cross-cutting concerns)”，React通过```mixins```来解决这个问题。
+
+一个常见的用例是一个组件想定期地更新自己，你可能马上会想到```setInterval()```，当你不再需要这个组件的时候取消定时器很重要。React提供了生命期方法(lifecycle methods)，这样你就能够知道组件何时被创建和销毁。下面的例子用这些方法创建了一个简单的合成，它提供的定时器可以在组件被销毁的时候自动被清理。
+
+```
+var SetIntervalMixin = {
+  componentWillMount: function() {
+    this.intervals = [];
+  },
+  setInterval: function() {
+    this.intervals.push(setInterval.apply(null, arguments);
+  },
+  componentWillUnmount: function() {
+    this.intervals.map(clearInterval);
+  }
+};
+
+var TickTock = React.createClass({
+  mixins: [SetIntervalMixin], //Use the mixin
+  getIntialState: function() {
+    return {seconds:0};
+  },
+  componentDidMount: function() {
+    this.setInterval(this.tick, 1000);
+  },
+  tick: function() {
+    this.setState({seconds: this.state.seconds + 1});
+  },
+  render: function() {
+    return (
+      <p>
+        React has been running for {this.state.seconds} seconds.
+      </p>
+    );
+  }
+});
+
+React.render(
+  <TickTock />,
+  document.getElementById(‘example’)
+);
+```
+合成(mixins)的一个动人的特性是如果一个组件用到了多个合成，并且某些合成定义了同样的生命期方法(比如某些合成会在组件被销毁的时候做一些清理工作)，所有的生命期方法都能确保被调用到。合成中定义的方法会按照它们被列出在组件的```mixins```属性中的顺序被调用，
+
+- ES6风格的类
+
+你可以把你的React类定义成一个纯JavaScript类，比如你可以使用ES6的class语法：
+
+```
+class HelloMessage extends React.Component {
+  render() {
+    return <div>Hello {this.props.name}</div>;
+  }
+}
+React.render(<HelloMessage name=“Setastian” />, mountNode);
+```
+上面的API类似于```React.createClass```，但是```getInitialState```例外，不同于在```React.createClass```中提供一个```getIntialState```方法，你只需要在构造器里设置你自己的```state```。另一个不同是```propTypes```和```defaultProps```在构造器里被定义为属性，而不是在类体(class body)里面定义。比如：
+```
+export class Counter extends React.component {
+  constructor(props) {
+    super(props);
+    this.state = {count: props.initialCount};
+  }
+  tick() {
+    this.setState({count: this.state.count + 1});
+  }
+  render() {
+    return (
+      <div onClick={this.tick.bind(this)}>
+        Clicks: {this.state.count}
+      </div>
+    );
+  }
+}
+Counter.propTypes = {initialCount: React.propTypes.number};
+Counter.defaultProps = {initialCount: 0};
+```
+
+- 没有自动绑定
+
+对于常规ES6中的方法，不会自动地把```this```绑定到实例，因而你必须显式地使用```.bind(this)```或者是箭头函数(arrow function)。
+
+- 没有合成
+
+不幸的是ES6中不支持合成(mixins)，将来的React版本无需合成也能支持这个用途。
+
+## 转移属性
+
+在React中通过抽象来封装一个组件是很常见的模式。在外层的组件暴露一个简单的属性来做某事，但是在实现的细节上面它可能比较复杂。你可以用JSX的展开属性(spread attributes)来把老属性和新的属性值合并起来，比如：
+```
+return <Component {…this.props} more=“values” />;
+```
+如果你不用JSX，你可以用任意的帮助对象，比如ES6的```Object.assign```或Underscore的```_.extend```：
+```
+return Component(Object.assign({}, this.props, { more: ‘values’ }));
+```
+下面的教程展示了最佳实践，它们用到了JSX和试验性的ES7语法。
+
+- 手动转移
+
+多数时候，你应该准确地把属性向下传递，这样你就只需暴露一个内部API的子集。比如：
+
+```
+var FancyCheckbox = React.createClass({
+  render: function() {
+    var fancyClass = this.props.checked ? ‘FancyChecked’ : ‘FancyUnchecked’;
+    return (
+      <div className={fancyClass} onClick={this.props.onClick}>
+        {this.props.chilcren}
+      </div>
+    );
+  }
+});
+React.render(
+  <FancyCheckbox checked={true} onClick={console.log.bind(console)}>
+    Hello, world!
+  </FancyCheckbox>,
+  document.getElementById(‘example’)
+);
+```
+但是如果有```name```属性、```title```属性或```onMouseover```属性，又该怎么办呢？
+
+- 用JSX的```...```转移
+
+有时候把每个属性都列出来真的是有点繁琐，此时你可以使用解构赋值(destructuring assignment)来把其它属性直接提取到属性集中去。比如通过```...other```列出你想要的其它所有属性:
+
+```
+var {checked, ...others} = this.props;
+```
+这样你就可以把所有的你不想使用动属性继续向下传递。比如：
+
+```javascript
+var FancyCheckbox = React.createClass({
+  render: function() {
+    var {checked, ...others} = this.props;
+    var fancyClass = checked ? 'FancyChecked' : 'FancyUnchecked';
+    // `others` contains { onClick: console.log } but not the checked property
+    return (
+      <div {...others} className={fancyClass} />
+    );
+  }
+});
+React.render(
+  <FancyCheckbox checked={true} onClick={console.log.bind(console)}>
+  	Hello world!
+  </FancyCheckbox>,
+  document.getElementById('example')
+);
+```
+注音在上例中，```checked```属性也是一个合法的DOM属性，如果你不使用解构你有可能会因为粗心而把它传进去。上面的例子中需要用到```harmony```参数，因为它用到了ES7中点实验性语法。如果是在浏览器中使用JSX，你的标签应该这样写```<script type="text/jsx;harmony=true">```。
+
+不使用解构提取有用的属性而直接使用也是不好的模式，比如：
+
+```
+var FancyCheckbox = React.createClass({
+  render: function() {
+    var fancyClass = this.props.checked ? 'FancyChecked' : 'FancyUnchecked';
+    // Anti-Pattern, `checked` would be passed down to the inner component
+    return (
+      <div {...this.props} className={fancyClass} />
+    );
+  }
+});
+```
+
+- 使用和传递相同的属性
+
+如果你的组件既要用一个属性同时还要把它向下传递，你可以明确地重新传递它。这样做比传递整个```this.props```更好，因为它能更易于重构和捆绑(lint).比如:
+
+```
+var FancyCheckbox = React.createClass({
+  render: function() {
+    var {checked, title, ...other} = this.props;
+    var fancyClass = checked ? 'FancyChecked' : 'FancyUnchecked';
+    var fancyTitle = checked ? 'X ' + title : 'O ' + title;
+    return (
+      <label>
+        <input {...other}
+          checked={checked}
+          className={fancyClass}
+          type="ckeckbox"
+         />
+         {fancyTitle}
+      </label>
+    );
+  }
+});
+```
+上面的例子要注意属性的书写顺序，把```...other```写在前面你就可以确保它不会覆盖你指明的属性，比如上例的```type```属性。
+
+# 组件的生命周期
+
+组件的生命周期分成三个状态：
+
+- Mounting：已插入真实DOM
+- Updating：正在被重新渲染
+- Unmounting：已移出真实DOM
+
+React为每个状态提供了两个处理函数，will函数在进入状态之前调用，did函数在进入状态之后调用，三种状态共计五种处理函数。
+
+- componentWillMount()
+- componentDidMount()
+- componentWillUpdate()
+- componentDidUpdate()
+- componetWillUnmount()
+
+此外，React还提供两种特殊状态的处理函数：
+
+- componentWillReceiveProps(object nextProps): 已加载组件收到新的参数时调用
+- shouldComponentUpdate(object nextProps, object nextState): 组件判断是否重新渲染时调用
