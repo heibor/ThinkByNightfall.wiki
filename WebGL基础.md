@@ -4,9 +4,9 @@ WebGL可以在你的浏览器里显示迷人的实时3D图形，但是很多人�
 
 WebGL只关心两个东西：剪切空间坐标和颜色。使用WebGL的程序员的工作就是用这两个东西来提供WebGL。你用两个阴影来实现它：一个顶点阴影提高剪切空间坐标，一个碎片阴影提供颜色。
 
-不管你的canvas是什么尺寸，剪切空间坐标总是从－1到＋1。下面是一个已简单方式来显示WebGL的例子:
+不管你的canvas是什么尺寸，剪切空间坐标总是从－1到＋1。下面是一个以简单方式来显示WebGL的例子:
 
-```
+```javascript
 // Get A WebGL context
 var canvas = document.getElementById('canvas');
 var gl = canvas.getContext('experimental-webgl');
