@@ -2,7 +2,7 @@
 
 WebGL可以在你的浏览器里显示迷人的实时3D图形，但是很多人却不知道WebGL实际上是一个光栅化API，并非3D API。
 
-WebGL只关心两个东西：剪切空间坐标和颜色。使用WebGL的程序员的工作就是用这两个东西来提供WebGL。你用两个阴影来实现它：一个顶点阴影提高剪切空间坐标，一个碎片阴影提供颜色。
+WebGL只关心两个东西：剪切空间坐标和颜色。使用WebGL的程序员的工作就是用这两个东西来提供WebGL。你用两个阴影来实现它：一个顶点阴影提供剪切空间坐标，一个碎片阴影提供颜色。
 
 不管你的canvas是什么尺寸，剪切空间坐标总是从－1到＋1。下面是一个以简单方式来显示WebGL的例子:
 
@@ -38,7 +38,7 @@ gl.vertexAttribPointer(positionLocation, 2, gl.FLOAT, false, 0, 0);
 gl.drawArrays(gl.TRIANGLES, 0, 6);
 ```
 
-下面是上面提到的两个阴影：
+下面的代码片段是上面提到的两个阴影：
 
 ```
 <script id="2d-vertex-shader" type="x-shader/x-vertex">
