@@ -14,5 +14,5 @@ master服务的作用就是广播同步所有的全局名字，以及加入进�
 
 ## API简析
 
-```skynet.uniqueservice```表明在同一个节点中一个服务只启动一次。默认情况下uniqueservice是不跨节点的，但也可以通过传递额外的参数来使得全网的服务跨节点实现唯一。注意uniqueservice是惰性初始化，整个系统第一次初始化时，服务才会被启动起来。skynet用来查询服务，如果服务不存在，这个api会阻塞到它启动好为止。uniqueservice一般专用于服务管理。
+```skynet.uniqueservice``` 表明在同一个节点中一个服务只启动一次。默认情况下uniqueservice是不跨节点的，但也可以通过传递额外的参数来使得全网的服务跨节点实现唯一。注意uniqueservice是惰性初始化，整个系统第一次初始化时，服务才会被启动起来。skynet用来查询服务，如果服务不存在，这个api会阻塞到它启动好为止。uniqueservice一般专用于服务管理。
 
