@@ -169,3 +169,11 @@ less可以通过嵌套来把分散的层叠规则组合起来，这样更具程�
   .mixin(@switch, #888);
 }
 ```
+最终生成的CSS将会是：
+
+```
+.class {
+  color: #a2a2a2;
+  display: block;
+}
+```
