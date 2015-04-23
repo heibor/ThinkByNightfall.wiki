@@ -6,7 +6,7 @@ Lua通过时时地运行垃圾收集器来回收无用的对象来自动管理�
 
 对```corona```中的显示对象(```display object```)进行垃圾回收需要额外的步骤，你必须先用```object:removeSelf()```或```display.remove(object)```从显示体系(display hierarchy)中把对象删除，然后你必须把它的引用设为```nil```。比如：
 
-```
+```lua
 myObject:removeSelf()
 ...OR...
 display.remove(myObject)
