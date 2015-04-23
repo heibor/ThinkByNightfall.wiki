@@ -60,8 +60,8 @@ application =
 
 默认情况下，被缩放的内容在屏幕上是居中的。如果你想让内容区域向某个边对齐，你可以设置```xAlign```和```yAlign```。
 
-- ```xAlign```表示内容区域在x轴的对齐方式，可以是"left"，"center"或"right"；
-- ```yAlign```表示y轴的对齐方式，可以是"top"，"center"或"bottom"。
+- ```xAlign``` 表示内容区域在x轴的对齐方式，可以是"left"，"center"或"right"；
+- ```yAlign``` 表示y轴的对齐方式，可以是"top"，"center"或"bottom"。
 
 #### 动态选择图像
 
