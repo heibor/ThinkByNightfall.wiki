@@ -6,6 +6,7 @@
 - [Docker简易教程](Docker%E7%AE%80%E6%98%93%E6%95%99%E7%A8%8B)
 - [Godot简记](Godot%E7%AE%80%E8%AE%B0)
 - [less简介](less-%E6%91%98%E8%A6%81)
+- [lua思考](Lua%E6%80%9D%E8%80%83)
 - [D3简介](D3%E7%AE%80%E4%BB%8B)
 - [threejs入门](threejs%E5%85%A5%E9%97%A8)
 
