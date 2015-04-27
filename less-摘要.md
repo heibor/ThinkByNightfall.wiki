@@ -177,3 +177,38 @@ less可以通过嵌套来把分散的层叠规则组合起来，这样更具程�
   display: block;
 }
 ```
+
+### 导引
+
+当我们想根据表达式匹配而非数值和参数进行匹配时，导引就非常有用，```when```关键字可定义导引序列，比如：
+
+```
+.mixin(@a) when(lightness(@a) >= 50%) {
+  background-color: black;
+}
+.mixin(@a) when(lightness(@a) < 50%) {
+  background-color: white;
+}
+.mixin(@a) {
+  color: @a;
+}
+```
+
+### 运算及函数
+
+CSS中充斥着大量的数值，比如color，margin和padding等，这些数值在某些情况下是有一定关系的，less提供的运算功能恰恰就把这种关系表现得淋漓尽致。
+
+less除了能对数值进行加减乘除运算外，还专门针对**color**提供了一组操纵函数：
+
+```less
+lighten(@color, 10%); // return a color which is 10% lighter than @color
+darken(@color, 10%); // return a color which is 10% darker than @color
+saturate(@color, 10%); // return a color 10% more saturated than @color
+desaturate(@color, 10%); // return a color 10% less saturated than @color
+fadein(@color, 10%); // return a color 10% less transparent than @color
+fadeout(@color, 10%); // return a color 10% more transparent than @color
+spin(@color, 10); // return a color with 10 degree larger in hue than @color
+spin(@color, -10); // return a color with 10 degree smaller hue than @color
+```
+
+Less定义的运算特性使得它非常适合用来进行**响应式设计**，因为响应式设计的核心是*CSS 3媒体查询*，less却能为这种查询结果的规则提供非常简单的书写表达。
