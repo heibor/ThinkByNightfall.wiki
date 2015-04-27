@@ -182,7 +182,7 @@ less可以通过嵌套来把分散的层叠规则组合起来，这样更具程�
 
 当我们想根据表达式匹配而非数值和参数进行匹配时，导引就非常有用，```when```关键字可定义导引序列，比如：
 
-```
+```less
 .mixin(@a) when(lightness(@a) >= 50%) {
   background-color: black;
 }
@@ -191,6 +191,14 @@ less可以通过嵌套来把分散的层叠规则组合起来，这样更具程�
 }
 .mixin(@a) {
   color: @a;
+}
+```
+接下来我们运行代码```.class1 { .mixin(#ddd) }```会得到：
+
+```css
+.class1 {
+  background-color: black;
+  color: #ddd;
 }
 ```
 
