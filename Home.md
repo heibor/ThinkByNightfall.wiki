@@ -12,6 +12,7 @@
 - [Rust一览](Rust%E4%B8%80%E8%A7%88)
 - [threejs入门](threejs%E5%85%A5%E9%97%A8)
 - [支持向量机](Support-Vector-Machine)
+- [无监督学习](unsupervise-vector-machine)
 
 
 
