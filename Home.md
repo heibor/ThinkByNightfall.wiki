@@ -13,6 +13,7 @@
 - [threejs入门](threejs%E5%85%A5%E9%97%A8)
 - [支持向量机](Support-Vector-Machine)
 - [无监督学习](unsupervise-vector-machine)
+- [大规模机器学习](%E5%A4%A7%E8%A7%84%E6%A8%A1%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0)
 
 
 
