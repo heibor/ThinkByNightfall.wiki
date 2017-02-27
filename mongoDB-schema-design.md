@@ -1,14 +1,22 @@
 mongoDB设计纲要
 ===
 
-关联数据库和文档数据库的对应关系:
+与SQL数据术语的对照
+---
 
-```
-table  - collection
-row    - document
-column - field
-joins  - Embedded documents, linking
-```
+关联数据库和文档数据库的术语对应关系:
+
+| SQL术语   |      MongoDB术语    |  
+|----------|:-------------:|
+| database |  database |
+| table |    collection   |
+| row | document |
+| column | field |
+| index | index |
+| join | $lookup, embedded documents |
+| primary key | primary key |
+| 指定任意列或`列的组合`作为`primary key` | 主键被自动设定到`_id`字段 |
+| 聚合(比如通过`group by`) | 聚合管道(`aggregation pipeline`) |
 
 mongoDB不支持复杂的事物处理，却提供动态数据方案的建立。
 
