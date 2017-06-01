@@ -659,3 +659,9 @@ React为每个状态提供了两个处理函数，will函数在进入状态之�
 
 - componentWillReceiveProps(object nextProps): 已加载组件收到新的参数时调用
 - shouldComponentUpdate(object nextProps, object nextState): 组件判断是否重新渲染时调用
+
+# props VS state
+
+组件的主要职责是把数据转换成HTML. 可以把`props + state`看成组件的`render()`函数的的输入数据. 属性和状态的值一旦确定, 组件输出的HTML也就确定了; 属性或状态的改变都会造成组件重新渲染.
+
+一般把属性作为组件的配置选项, 而把那些可能被外界改变的数据用作状态. 组件一旦实例化后属性就不可变了, 组件中的属性是一种父级向子级传递数据的方式; 状态一般都有初始值, 状态一般是小型能被JSON序列化的数据. 
