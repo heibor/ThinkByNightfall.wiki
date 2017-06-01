@@ -1,4 +1,5 @@
-
+React
+===
 
 #概念
 
@@ -17,7 +18,9 @@
 var myDivElement = <div className="foo" />;
 React.render(myDivElement, document.body);
 ```
+
 要渲染一个React组件，只需创建一个大写字母开头的局部变量:
+
 ```
 var MyComponent = React.createClass({/*...*/});
 var myElement = <MyComponent someProperty={true} />;
@@ -28,24 +31,31 @@ React的JSX使用大写和小写的转换来区分局部组件类和HTML标签�
 *注意：因为JSX也是JavaScript，像class和for之类的标识符不被鼓励用作XML的属性名。React DOM组件希望DOM属性名能用className和htmlFor来替代。*
 
 - 代码转换, React JSX会把类似XML的语法转换成真实的JavaScript代码。XML元素、属性以及子节点标签将被转换成传给```React.createElement```的参数。比如：
+
 ```
 var Nav;
 var app = <Nav color="blue" />;
 ```
+
 将被转换成:
+
 ```
 var app = React.createElement(Nav, {color: "blue"});
 ```
+
 注意上面为了使用```<Nav />```，变量```Nav```必须在作用域中。当```displayName```的值是```undefined```的时候，JSX会通过变量赋值来推断一个类的```displayName```。比如:
+
 ```
 // Input (JSX)
 var Nav = React.createClass({});
 // Output (JS): 转换后的JavaScript代码
 var Nav = React.createClass({displayName: "Nav"});
 ```
+
 *注意：JSX表达式总是会被转化成ReactElement。一种优化方法是在React.createElement中把ReactElement内联成对象文法来传递给转换代码。*
 
 - (Namespaced Components)命名空间中的组件，如果你实现的组件中有很多孩子，那么命名空间中的组件就可以让你使用以其它组件作为属性的组件。比如:
+
 
 ```
 var Form = MyFormComponent;
@@ -59,7 +69,9 @@ var App = (
 );
 
 ```
+
 这样，你只需要创建你的子组件”Sub-components”来作为主组件(main component)的属性:
+
 ```
 var MyFormComponent = React.createClass({ … });
 
@@ -67,6 +79,7 @@ MyFormComponent.Row = React.createClass({ … });
 MyFormComponent.Label = React.createClass({ … });
 MyFormComponent.Input = React.createClass({ … });
 ```
+
 当编译你的代码的时候，JSX将会处理这些属性:
 
 ```
@@ -79,9 +92,11 @@ var App = (
   )
 );
 ```
+
 *注意，该属性只在0.11及以后的版本可用*
 
 - JavaScript表达式，要把JavaScript表达式作为属性值，需要把表达式用大括号对扩起来，而不是用双引号对。比如:
+
 ```
 // JSX代码
 var person = <Person name={window.isLoggedIn ? window.name : ‘’} />;
