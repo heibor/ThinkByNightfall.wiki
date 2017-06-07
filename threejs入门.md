@@ -1,6 +1,6 @@
 # threejs入门
 
-##三个要素
+## 三个要素
 
 1. scence
 2. camera
