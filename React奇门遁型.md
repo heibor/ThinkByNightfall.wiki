@@ -2,7 +2,7 @@ React
 ===
 
 
-##概念
+## 概念
 
 - React通常用作MVC中的V。它是一个用于建立UI的JavaScript库,它常用于建立数据更迭频繁的大型应用。
 - React实质就是建立可复用的组件。它通过虚拟DOM提供了一个更好的编程模型。
@@ -10,7 +10,7 @@ React
 - React组件实现了一个```render()```方法，它接收输入数据并返回要显示的内容。```render()```通过```this.props```访问传给组件的输入数据。
 - React节点只会渲染一个根节点，如果你想返回多个节点，它们必须被封装到一个根节点中去。
 
-##JSX
+## JSX
 
 - JSX是一个JavaScript语法的扩展，它看上去类似于XML。它可用于被不同的预处理器把它翻译成标准的ECMAScript。React中JSX不是必须的，但是React推荐使用JSX，因为它用一个简明的语法来定义属性各异的结构树，JSX让你用HTML语法来创建JavaScript对象。客串的开发人员可能对它更熟悉，比如设计人员。
 - 在浏览器中使用JSX的最简单的方法是使用```JSXTransformer```，但是在生产环境中不要这么用。通过```react-tools```可以把JSX编译成JavaScript代码。
