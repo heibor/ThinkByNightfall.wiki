@@ -13,6 +13,8 @@
 - near clipping plane - 近裁剪平面(near viewing frustum - 近视锥平面)
 - far clipping plane - 远裁剪平面 (far viewing frustum - 远视锥平面), 超出远近视锥的对象将会被剪切掉。
 
+camera分为透视相机和正投影相机.
+
 threejs和opengl类似, 使用右手坐标系(right hand rule)。计算机屏幕与xy平面重合且中心位于原点(0, 0, 0)。正z轴指向屏幕外并正对着观察者的视角。
 
 在数学和物理学中, 右手坐标系是用于理解三维向量符号约定的常用助记符。
@@ -30,3 +32,19 @@ var camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHei
 
 单体问题
 为质量提供初始位置和速度, 将其运动预测为时间的函数。
+
+## 素材(material)
+
+素材描述了对象的外观. 它定义了如何渲染对象的外表以及如何把纹理、颜色和视频等附着到它们上面.
+
+素材类型主要有:
+
+- 标准素材: physically based rendering (PBR)
+- Phong素材: 有如镜子般高亮发光表面的素材
+- Lambert素材: 没有专门的高亮, 无发光表面的素材
+- Basic素材: 通过简单的着色来绘制几何体的素材, 不受光线影响
+- Sprite素材: 和sprite对象使用的特定类型的素材
+- shader素材: 这种素材可以使用GLSL代码来自定义
+
+
+
