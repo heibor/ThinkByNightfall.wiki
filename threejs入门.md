@@ -46,5 +46,19 @@ var camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHei
 - Sprite素材: 和sprite对象使用的特定类型的素材
 - shader素材: 这种素材可以使用GLSL代码来自定义
 
+## SPE
 
+SPE颗粒引擎几个主要指标:
+
+- 最大颗粒数
+- 颗粒的纹理
+- 方向
+- 颗粒发射的速率
+- 颗粒发射器的类型
+- 颗粒的最大生命期
+- 颗粒在创建时相对于发射器的位置
+- 颗粒创建时的速度
+- 颗粒创建时的加速度
+- 颗粒在生命期中的旋转
+- 颗粒在生命期中的颜色
 
