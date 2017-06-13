@@ -33,6 +33,16 @@ var camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHei
 单体问题
 为质量提供初始位置和速度, 将其运动预测为时间的函数。
 
+## 矩阵转换
+
+每个```Object3D```实例都有一个存放了对象的位置、旋转和缩放数据的矩阵, 矩阵转换通过调用对象的```updateMatrix()```方法可以对对象进行矩阵转换. 
+
+此外, 也有其它几种矩阵变换的方法, 比如设置```object.matrixAutoUpdate```, 也可以调用```object.matrix.set*```方法来修改矩阵.
+
+对象的矩阵存储的位置转换信息是相对于父对象的, 如果想取得对象在视界坐标系中的位置转换信息, 可以使用```Object3D.matrixWorld```. 当父对象或子对象的位置发生了改变, 你可以调用```updateMatrixWorld()```来更新对象及其子对象的```matrixWorld```.
+
+Three.js中可以用**欧拉角**和**四元组**来表征3D旋转. 欧拉角存在一个万向节锁(gimbal lock)的问题, 因此对象的旋转总是以四元组的方式存储. 
+
 ## 素材(material)
 
 素材描述了对象的外观. 它定义了如何渲染对象的外表以及如何把纹理、颜色和视频等附着到它们上面.
