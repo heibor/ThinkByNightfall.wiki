@@ -35,13 +35,19 @@ var camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHei
 
 ## 矩阵转换
 
-每个```Object3D```实例都有一个存放了对象的位置、旋转和缩放数据的矩阵, 矩阵转换通过调用对象的```updateMatrix()```方法可以对对象进行矩阵转换. 
+每个```Object3D```实例都有一个存放了对象的位置、旋转和缩放数据的矩阵, 矩阵转换通过调用对象的```updateMatrix()```方法可以对对象进行矩阵转换. 如果对象被加入到场景, 或者它是另一个场景中的对象的子孙, 那么这个对象默认都是自动更新矩阵.
 
 此外, 也有其它几种矩阵变换的方法, 比如设置```object.matrixAutoUpdate```, 也可以调用```object.matrix.set*```方法来修改矩阵.
 
 对象存储的矩阵位置转换信息是相对于父对象的, 如果想取得对象在视界坐标系中的位置转换信息, 可以使用```Object3D.matrixWorld```. 当父对象或子对象的位置发生了改变, 你可以调用```updateMatrixWorld()```来更新对象及其子对象的```matrixWorld```.
 
 Three.js中可以用**欧拉角**和**四元组**来表征3D旋转. 欧拉角存在一个万向节锁(gimbal lock)的问题, 因此对象的旋转总是以四元组的方式存储. 
+
+## 几何
+
+```BufferGeometry```是一个```Typed Array```, 它比标准的几何绘制更具效率, 但是它的大小(size)不能动态调整, 所以当你使用它前, 你需要先预先分配足够的空间.
+
+```Geometry```不同于```BufferGeometry```, ```Geometry```也能存储几何数据, 但是对于大量数据而言, 它的绘图效率不高.
 
 ## 素材(material)
 
@@ -55,6 +61,22 @@ Three.js中可以用**欧拉角**和**四元组**来表征3D旋转. 欧拉角存
 - Basic素材: 通过简单的着色来绘制几何体的素材, 不受光线影响
 - Sprite素材: 和sprite对象使用的特定类型的素材
 - shader素材: 这种素材可以使用GLSL代码来自定义
+
+## 缩放
+
+- 当resize时保留场景(scene)的缩放值, 可以设置合适的视高:
+
+```
+visible_height = 2 * Math.tan( ( Math.PI / 180 ) * camera.fov / 2 ) * distance_from_camera;
+```
+
+另外如果能知道高度增量的百分比, 也可以想法改变视野(FOV):
+
+```
+camera.fov = ( 360 / Math.PI ) * Math.atan( tanFOV * ( window.innerHeight / windowHeight ) );
+```
+
+用第一种方法可能会好一些.
 
 ## SPE
 
@@ -71,4 +93,3 @@ SPE颗粒引擎几个主要指标:
 - 颗粒创建时的加速度
 - 颗粒在生命期中的旋转
 - 颗粒在生命期中的颜色
-
