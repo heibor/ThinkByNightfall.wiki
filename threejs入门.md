@@ -90,6 +90,23 @@ camera.fov = ( 360 / Math.PI ) * Math.atan( tanFOV * ( window.innerHeight / wind
 
 用第一种方法可能会好一些.
 
+## 光
+
+- AmbientLight: 会同等照亮场景中的所有物体. 因为这个光没有方向, 所以它不能用来投射阴影.
+- DirectionalLight: 这个光从一个特定的方向发射. 这种光线的行为就好像它是无限远的, 从它产生的光线都是平行的. 最常见的用法是用它来模拟日光, 太阳足够远因此它的位置可以被认为是无限远, 所有来自它的光线都是平行的.
+- HemisphereLight: 光源位于场景正上方, 颜色由天空的颜色逐渐渐变为地面的颜色. 这个光不能用来投射阴影.
+- Light: 所有光的抽象基类, 其它类型的光会继承它的属性和方法.
+- PointLight: 从单个点向所有方向发出的光. 一个常见的用例是复制从一个裸灯泡发出的光. 这个光可以投射阴影(可以参考```LightShadow```).
+- RectAreaLight: 这个光均匀的从一个矩形平面上发出. 它可以用于模拟像明亮的窗户或带状照明的东西. 这个光可以投射阴影(可以参考```RectLightShadow```).
+- SpotLight: 这个光从一个单点沿一个方向发射, 光照区域沿锥体增大, 距离越远面积越大. 这个光可以投射阴影(可以参考```SpotLightShadow```).
+
+## 光的投射阴影
+
+- DirectionalLightShadow: 它被```DirectionalLight```内部用来计算阴影, 因为```DirectionalLight```的光线是平行的, 所以不像其它的阴影类, 它使用```OrthographicCamera```而不是```PerspectiveCamera```来计算阴影.
+- LightShadow: 它被```PointLight```内部用来计算阴影， 此外它还是其它几个阴影类的基类.
+- RectAreaLightShadow: 它被```RectAreaLight```内部用来计算阴影.
+- SpotLightShadow: 它被```SpotLight```内部用来计算阴影.
+
 ## SPE
 
 SPE颗粒引擎几个主要指标:
