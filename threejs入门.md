@@ -28,6 +28,12 @@ var camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHei
 第三个定义了较近的摄像机的视锥平面，0.1表示视锥平面几乎与xy平面(即屏幕)重合。
 第三个定义了较远的摄像机的视锥平面, 超出远近视锥的对象将会被剪切掉。
 
+- Camera: 摄像机的抽象基类. 当你构建新的摄像机时需要继承它.
+- CubeCamera: 创建6个用于渲染的```WebGLRenderTargetCube```的摄像机.
+- OrthographicCamera: 使用了正投影的相机. 不管对象距离摄像机有多远, 它被渲染出来的尺寸总保持不变. 它可用于渲染2D场景和UI元素等等.
+- PerspectiveCamera: 使用了透视投影的摄像机. 这种投影模式旨在模仿人眼所看到的方式, 它是渲染3D场景的最常用的模式.
+- StereoCamera: 把两个PerspectiveCameras用于3D浮雕或视差屏障等效果.
+
 在3D图形中, 通常需要创建网格(mesh), 然后为其应用某种材质(例如位图纹理)。多边形(polygon mesh)网格是一个顶点、边和面的集合, 它们定义了3D计算图形和平滑模型中多面体对象的形状。
 
 单体问题
