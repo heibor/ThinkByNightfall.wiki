@@ -8,7 +8,7 @@
 - [Godot简记](Godot%E7%AE%80%E8%AE%B0)
 - [less简介](less-%E6%91%98%E8%A6%81)
 - [lua思考](Lua%E6%80%9D%E8%80%83)
-- [MongoDB schema] (mongoDB-schema-design)
+- [MongoDB schema](MongoDB-synopsis)
 - [D3简介](D3%E7%AE%80%E4%BB%8B)
 - [Corona基础](Corona%E5%9F%BA%E7%A1%80)
 - [Rust一览](Rust%E4%B8%80%E8%A7%88)
