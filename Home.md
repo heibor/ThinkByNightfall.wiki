@@ -11,6 +11,7 @@
 - [MongoDB schema](MongoDB-synopsis)
 - [D3简介](D3%E7%AE%80%E4%BB%8B)
 - [Corona基础](Corona%E5%9F%BA%E7%A1%80)
+- [过度工程化的坏处](项目中过度工程化的坏处)
 - [Rust一览](Rust%E4%B8%80%E8%A7%88)
 - [threejs入门](threejs%E5%85%A5%E9%97%A8)
 - [支持向量机](Support-Vector-Machine)
